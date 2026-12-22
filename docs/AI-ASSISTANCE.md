@@ -1,7 +1,7 @@
 # AI assistance
 
 Claude Code, an AI development tool by Anthropic, was used throughout this
-project with the instructor's permission. It is a tool, not a contributor.
+project. It is a tool, not a contributor.
 
 | Date | Used for |
 |---|---|
