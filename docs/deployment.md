@@ -42,8 +42,15 @@ and again after a merge. Each stage runs only if the previous one passed.
 | Test | All automated tests on Linux |
 | Package | Builds the image, then runs [check-image.sh](../scripts/check-image.sh) |
 | Compose stack | Starts all services, then runs [check-stack.sh](../scripts/check-stack.sh) |
+| Publish image (`main` only) | Builds and checks the image, then pushes it to GitHub Container Registry as `sha-<commit>` |
+| Deploy published image (`main` only) | Downloads that image on a new machine, starts the stack, checks it, then marks the image `latest` |
 
-The pipeline can only read the repository and uses no secrets.
+The pipeline can only read the repository. The last two stages may also write
+packages. They log in with the token GitHub creates for each run, so no password
+is stored.
+
+The deployment runs on a temporary GitHub machine that is deleted afterwards. It
+proves that the published image can be deployed, but it is not a public website.
 
 `check-image.sh` fails the pipeline unless the image:
 
@@ -72,4 +79,5 @@ bash scripts/check-image.sh taskflow
 | Real image, checked in that run | 192 MB unpacked, only the expected files, runs as `node`, healthy, `docker stop` exits with 0 |
 | Pipeline on GitHub in this repository | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50940621833): build, 36 of 36 tests, package |
 | Compose stack started on GitHub | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50941167687): all three services healthy, Prometheus scrapes the app, Grafana can query Prometheus |
+| Image published, then deployed from the registry | **Not run yet** |
 | Image and Compose stack run on a developer's PC | **Not done yet** |
