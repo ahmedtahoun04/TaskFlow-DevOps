@@ -19,7 +19,7 @@ concurrency:
 
 env:
   NODE_VERSION: 26 # keep in step with the Dockerfile
-  IMAGE: ghcr.io/ahmedtahoun04/taskflow
+  IMAGE: ghcr.io/ahmedtahoun04/taskflow-devops
 
 jobs:
   build:

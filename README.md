@@ -56,7 +56,7 @@ add `-v` to delete them too.
 ### Use the published image
 
 The pipeline publishes the app's image to
-[GitHub Container Registry](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pkgs/container/taskflow).
+[GitHub Container Registry](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pkgs/container/taskflow-devops).
 To run it instead of building one, uncomment `APP_IMAGE` in `.env`, then:
 
 ```

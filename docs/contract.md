@@ -9,7 +9,7 @@ If one of these values changes, the setup that uses it must change too.
 |---|---|
 | Compose service name | `app` |
 | Port | `3000` |
-| Image | `ghcr.io/ahmedtahoun04/taskflow` |
+| Image | `ghcr.io/ahmedtahoun04/taskflow-devops` |
 | npm scripts | `start`, `lint`, `test` |
 
 | Variable | Default | Meaning |
