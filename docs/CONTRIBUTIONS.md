@@ -23,3 +23,4 @@ All results are in [Testing](TESTING.md#results).
 | Image publishing and deployment | [#4](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/4), [#6](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/6) |
 | Recovery check and screenshots | [#5](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/5) |
 | Documentation and screenshots | [#7](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/7) |
+| Error rate alert no longer fires for a single error in an idle app | [#8](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/8) |

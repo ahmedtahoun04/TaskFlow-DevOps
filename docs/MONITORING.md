@@ -72,7 +72,12 @@ In Grafana, open **Explore**, choose **Loki** and enter one of these queries:
 | Alert | Fires when |
 |---|---|
 | `TaskFlowDown` | Prometheus could not reach the app for 1 minute |
-| `TaskFlowHighErrorRate` | More than 5% of requests failed with a 5xx status for 1 minute |
+| `TaskFlowHighErrorRate` | More than 5% of API requests failed with a 5xx status for 1 minute, with more than 20 API requests in 2 minutes |
+
+The error rate alert ignores health checks and metric scrapes, like the dashboard.
+It needs more than 20 requests, because with fewer a single error could already be
+more than 5%. The price is that errors in a nearly unused app raise no alert. They
+are still visible in the logs.
 
 Alerts are shown in Prometheus. They are not sent anywhere, because that would
 need another service.
