@@ -49,6 +49,6 @@ need another service.
 | Check | Result |
 |---|---|
 | Traffic script against the running app | Passed on 2026-12-22 |
-| Alert rule tests | **Not run yet** |
-| Dashboard queries against Prometheus | **Not run yet** |
+| Alert rule tests on GitHub | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50942649758) |
+| All 13 dashboard queries on GitHub, after 949 requests including 55 server errors | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50942649758) |
 | Dashboard and alerts viewed in a browser | **Not done yet** |
