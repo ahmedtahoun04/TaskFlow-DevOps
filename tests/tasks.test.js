@@ -41,6 +41,24 @@ test('reads one task', async () => {
   assert.deepEqual(res.body.data, task);
 });
 
+test('keeps the description and status given on create', async () => {
+  const { app } = createTestApp();
+  const task = await createTask(app, { title: 'A', description: 'Details', status: 'in_progress' });
+  assert.equal(task.description, 'Details');
+  assert.equal(task.status, 'in_progress');
+});
+
+test('an update changes updatedAt but not createdAt', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-01-01T10:00:00Z') });
+  const { app } = createTestApp();
+  const task = await createTask(app);
+  t.mock.timers.tick(60_000);
+  const res = await request(app).patch(`/api/tasks/${task.id}`).send({ status: 'done' }).expect(200);
+
+  assert.equal(res.body.data.createdAt, '2026-01-01T10:00:00.000Z');
+  assert.equal(res.body.data.updatedAt, '2026-01-01T10:01:00.000Z');
+});
+
 test('updates only the given fields', async () => {
   const { app } = createTestApp();
   const task = await createTask(app, { title: 'Original', description: 'Keep me' });
@@ -75,6 +93,7 @@ const invalidTasks = [
   ['title that is not text', { title: 5 }],
   ['title over 200 characters', { title: 'a'.repeat(201) }],
   ['description over 2000 characters', { title: 'ok', description: 'a'.repeat(2001) }],
+  ['description that is not text', { title: 'ok', description: 5 }],
   ['unknown status', { title: 'ok', status: 'later' }],
   ['read-only field', { title: 'ok', id: 'mine' }],
   ['array body', []],

@@ -1,17 +1,13 @@
 import express from 'express';
 import packageInfo from '../package.json' with { type: 'json' };
 import { errorHandler, notFoundHandler } from './errors.js';
-import { logger as defaultLogger } from './logger.js';
 import { createMetrics } from './metrics.js';
 import { observeRequests } from './observeRequests.js';
 import { createSimulateRouter } from './simulate.js';
 import { createTaskRouter } from './tasks.js';
 
 // Builds the app without opening a port, so tests can use it directly.
-export function createApp({
-  logger = defaultLogger,
-  faultInjection = process.env.ENABLE_FAULT_INJECTION === 'true',
-} = {}) {
+export function createApp({ logger, faultInjection = false }) {
   const app = express();
   const tasks = new Map();
   const metrics = createMetrics(tasks);

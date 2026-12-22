@@ -8,7 +8,7 @@ monitoring for ESOF401 (Software Deployment and Maintenance).
 
 ## Run locally
 
-Requires Node.js 22.9 or newer.
+Requires Node.js 24 or newer, or 22.13 or newer within version 22.
 
 ```
 npm ci

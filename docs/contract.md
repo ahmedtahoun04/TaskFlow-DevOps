@@ -14,10 +14,12 @@ Change this file only through a pull request that both developers approve.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PORT` | `3000` | HTTP port |
+| `PORT` | `3000` | HTTP port, 1 to 65535 |
 | `LOG_LEVEL` | `info` | Lowest level that is logged |
 | `APP_OWNER` | `unknown` | Name added to every log line |
 | `ENABLE_FAULT_INJECTION` | `false` | Enables the `X-Simulate` header |
+
+The app exits with code 1 and a clear log message if `PORT` or `LOG_LEVEL` is invalid.
 
 ## API
 
@@ -30,6 +32,9 @@ Change this file only through a pull request that both developers approve.
 | DELETE | `/api/tasks/:id` | 204 | 404 |
 | GET | `/health` | 200 | |
 | GET | `/metrics` | 200 | |
+
+Any request can also return 500 for an unexpected failure. Unknown paths and
+unsupported methods return 404, and a body over 100 KB returns 413 (`BAD_REQUEST`).
 
 Writable task fields; unknown fields are rejected:
 
@@ -61,11 +66,13 @@ When fault injection is enabled, task requests accept `X-Simulate: error`
 `route` is the pattern (`/api/tasks/:id`), never the real URL. It is `unmatched`
 when a request never reaches a route, such as unknown paths or malformed JSON.
 
+`status_code` is `499` when the client disconnected before getting a response.
+
 ## Logs
 
 One JSON object per line on stdout. Request lines contain `level`, `time`,
 `service`, `owner`, `msg`, `requestId`, `method`, `path`, `route`, `statusCode`
 and `durationMs`. Failed requests (5xx) also contain `err`.
 
-Levels: `info` for normal requests, `warn` for 4xx, `error` for 5xx.
+Levels: `info` for normal requests, `warn` for 4xx (including 499), `error` for 5xx.
 Successful `/health` and `/metrics` calls are `debug`, because they repeat constantly.
