@@ -4,3 +4,5 @@ node_modules/
 coverage/
 # The Word report contains the student ID, so it is submitted separately.
 report/
+# Written by scripts/take-screenshots.js
+screenshots/
