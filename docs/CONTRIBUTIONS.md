@@ -22,4 +22,4 @@ All results are in [Testing](TESTING.md#results).
 | Log collection with Loki and Alloy | [#3](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/3) |
 | Image publishing and deployment | [#4](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/4), [#6](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/6) |
 | Recovery check and screenshots | [#5](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/5) |
-| Documentation | Final documentation pull request |
+| Documentation and screenshots | [#7](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/7) |
