@@ -5,3 +5,28 @@ monitoring for ESOF401 (Software Deployment and Maintenance).
 
 - [Interface contract](docs/contract.md): API, metrics, logs and settings
 - [Contributions](docs/contributions.md): who did what, including AI assistance
+
+## Run locally
+
+Requires Node.js 22.9 or newer.
+
+```
+npm ci
+npm start
+```
+
+Then open <http://localhost:3000/health>. To change settings, copy `.env.example`
+to `.env`. Tasks are kept in memory, so they are lost when the app stops.
+
+Create a task (PowerShell):
+
+```powershell
+Invoke-RestMethod http://localhost:3000/api/tasks -Method Post -ContentType 'application/json' -Body '{"title":"Write report"}'
+```
+
+Check the code:
+
+```
+npm run lint
+npm test
+```

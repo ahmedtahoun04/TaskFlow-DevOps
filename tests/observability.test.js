@@ -43,3 +43,37 @@ test('health checks are logged at debug level', async () => {
   await request(app).get('/health');
   assert.equal(logs[0].level, 'debug');
 });
+
+test('task metrics use the route pattern and count tasks by status', async () => {
+  const { app } = createTestApp();
+  const { body } = await request(app).post('/api/tasks').send({ title: 'One' });
+  await request(app).get(`/api/tasks/${body.data.id}`);
+  const { text } = await request(app).get('/metrics');
+
+  assert.ok(text.includes('http_requests_total{method="GET",route="/api/tasks/:id",status_code="200"} 1'));
+  assert.ok(!text.includes(body.data.id));
+  assert.ok(text.includes('taskflow_tasks{status="todo"} 1'));
+  assert.ok(text.includes('taskflow_tasks{status="done"} 0'));
+});
+
+test('a simulated error is logged in full but hidden from the client', async () => {
+  const { app, logs } = createTestApp({ faultInjection: true });
+  const res = await request(app).get('/api/tasks/1').set('X-Simulate', 'error').expect(500);
+
+  assert.equal(res.body.error.code, 'INTERNAL_ERROR');
+  assert.ok(!res.text.includes('Simulated failure'));
+  assert.equal(logs[0].level, 'error');
+  assert.equal(logs[0].route, '/api/tasks/:id');
+  assert.equal(logs[0].err.message, 'Simulated failure');
+});
+
+test('a simulated slow request is delayed and still succeeds', async () => {
+  const { app, logs } = createTestApp({ faultInjection: true });
+  await request(app).get('/api/tasks').set('X-Simulate', 'slow').expect(200);
+  assert.ok(logs[0].durationMs >= 1400);
+});
+
+test('the X-Simulate header is ignored when fault injection is off', async () => {
+  const { app } = createTestApp({ faultInjection: false });
+  await request(app).get('/api/tasks').set('X-Simulate', 'error').expect(200);
+});

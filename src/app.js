@@ -4,11 +4,17 @@ import { errorHandler, notFoundHandler } from './errors.js';
 import { logger as defaultLogger } from './logger.js';
 import { createMetrics } from './metrics.js';
 import { observeRequests } from './observeRequests.js';
+import { createSimulateRouter } from './simulate.js';
+import { createTaskRouter } from './tasks.js';
 
 // Builds the app without opening a port, so tests can use it directly.
-export function createApp({ logger = defaultLogger } = {}) {
+export function createApp({
+  logger = defaultLogger,
+  faultInjection = process.env.ENABLE_FAULT_INJECTION === 'true',
+} = {}) {
   const app = express();
-  const metrics = createMetrics();
+  const tasks = new Map();
+  const metrics = createMetrics(tasks);
 
   app.disable('x-powered-by');
 
@@ -29,6 +35,9 @@ export function createApp({ logger = defaultLogger } = {}) {
     res.set('Content-Type', metrics.registry.contentType);
     res.send(await metrics.registry.metrics());
   });
+
+  if (faultInjection) app.use(createSimulateRouter());
+  app.use(createTaskRouter(tasks));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
