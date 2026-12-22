@@ -63,21 +63,33 @@ jobs:
     name: Compose stack
     needs: package
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      APP_OWNER: Ahmed Tahoun
+      ENABLE_FAULT_INJECTION: "true"
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
       # A new random password for every run, so none is stored anywhere.
       - run: |
           password=$(openssl rand -hex 16)
           echo "::add-mask::$password"
           echo "GRAFANA_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
       - run: docker compose up -d --build --wait --wait-timeout 180
-        env:
-          ENABLE_FAULT_INJECTION: "true"
       - run: bash scripts/check-stack.sh
       - run: docker compose exec -T prometheus promtool test rules /etc/prometheus/alerts.test.yml
-      # Long enough for several scrapes, so that rates can be calculated.
-      - run: node scripts/generate-traffic.js 50
+      # Long enough for the error rate alert to fire.
+      - run: node scripts/generate-traffic.js 120
       - run: node scripts/check-dashboard.js
+      - run: node scripts/take-screenshots.js
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: screenshots/
+      - run: bash scripts/check-recovery.sh
       - if: failure()
         run: docker compose ps -a && docker compose logs --tail 50
