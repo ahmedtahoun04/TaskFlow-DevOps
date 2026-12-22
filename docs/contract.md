@@ -1,7 +1,7 @@
 # Interface contract
 
 What the application promises to the deployment and monitoring setup.
-Change this file only through a pull request that both developers approve.
+If one of these values changes, the setup that uses it must change too.
 
 ## Runtime
 

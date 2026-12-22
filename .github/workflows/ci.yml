@@ -1,11 +1,11 @@
 name: CI
 
-# Check every pull request before merging, and the branches after merging.
+# Check every pull request before merging, and main after merging.
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [main]
   push:
-    branches: [develop, main]
+    branches: [main]
 
 # The pipeline only needs to read the code.
 permissions:

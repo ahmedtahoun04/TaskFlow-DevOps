@@ -1,0 +1,11 @@
+# AI assistance
+
+Claude Code, an AI development tool by Anthropic, was used throughout this
+project with the instructor's permission. It is a tool, not a contributor.
+
+| Date | Used for |
+|---|---|
+| 2026-12-22 | Analysing the assignment, planning, and explaining the architecture |
+| 2026-12-22 | Writing, testing and reviewing the backend code |
+| 2026-12-22 | Writing the Dockerfile, the image check script and the CI pipeline |
+| 2026-12-22 | Writing the documentation, and running the Git commands |

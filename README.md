@@ -5,7 +5,7 @@ monitoring for ESOF401 (Software Deployment and Maintenance).
 
 - [Interface contract](docs/contract.md): API, metrics, logs and settings
 - [Docker image and CI pipeline](docs/deployment.md): how they work and how they were checked
-- [Contributions](docs/contributions.md): who did what, including AI assistance
+- [Contributions](docs/CONTRIBUTIONS.md) and [AI assistance](docs/AI-ASSISTANCE.md)
 
 ## Run locally
 
@@ -44,5 +44,5 @@ Add settings with `-e`, for example `-e APP_OWNER="Your Name"`.
 ## Continuous integration
 
 [GitHub Actions](.github/workflows/ci.yml) runs on every pull request into
-`develop` or `main`: it checks the code style, runs the tests on Linux, then
+`main`: it checks the code style, runs the tests on Linux, then
 builds and checks the Docker image.

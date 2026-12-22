@@ -18,8 +18,8 @@ the image.
 
 ## CI pipeline
 
-[ci.yml](../.github/workflows/ci.yml) runs on every pull request into `develop`
-or `main`, and again after a merge. Each stage runs only if the previous one passed.
+[ci.yml](../.github/workflows/ci.yml) runs on every pull request into `main`,
+and again after a merge. Each stage runs only if the previous one passed.
 
 | Stage | What it does |
 |---|---|
@@ -52,5 +52,7 @@ bash scripts/check-image.sh taskflow
 | Build stage fails on a lint error, test stage on broken code | Confirmed on 2026-12-22 |
 | Dockerfile steps run by hand on Ubuntu, without Docker | Passed on 2026-12-22 |
 | `check-image.sh` rejects six kinds of bad image (simulated Docker) | Confirmed on 2026-12-22 |
-| Real `docker build` and `check-image.sh` | **Not run yet** |
-| Pipeline run on GitHub | **Not run yet** |
+| Pipeline on GitHub in this project's first repository, Node 26 | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow/actions/runs/50939739812): build, 36 of 36 tests, package |
+| Real image, checked in that run | 192 MB unpacked, only the expected files, runs as `node`, healthy, `docker stop` exits with 0 |
+| Pipeline on GitHub in this repository | **Not run yet** |
+| Image built and run on a developer's PC | **Not done yet** |
