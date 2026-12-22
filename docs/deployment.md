@@ -16,6 +16,20 @@
 `package.json`, `package-lock.json` and `src`, so a local `.env` cannot end up in
 the image.
 
+## Docker Compose
+
+[docker-compose.yml](../docker-compose.yml) runs the app, Prometheus and Grafana.
+
+| Choice | Reason |
+|---|---|
+| One named network | Services reach each other by name, such as `app:3000` |
+| Ports on `127.0.0.1` only | Nothing is reachable from other computers |
+| Named volumes | Metrics and Grafana settings survive `docker compose down` |
+| Health checks on every service | `--wait` returns only when everything works |
+| Prometheus does not wait for the app | Monitoring must also run when the app is down |
+| Grafana password required from `.env` | No password in Git, and no default password |
+| Grafana data source loaded from a file | No manual setup, so every start is the same |
+
 ## CI pipeline
 
 [ci.yml](../.github/workflows/ci.yml) runs on every pull request into `main`,
@@ -26,6 +40,7 @@ and again after a merge. Each stage runs only if the previous one passed.
 | Build | `npm ci`, then ESLint |
 | Test | All automated tests on Linux |
 | Package | Builds the image, then runs [check-image.sh](../scripts/check-image.sh) |
+| Compose stack | Starts all services, then runs [check-stack.sh](../scripts/check-stack.sh) |
 
 The pipeline can only read the repository and uses no secrets.
 
@@ -54,5 +69,6 @@ bash scripts/check-image.sh taskflow
 | `check-image.sh` rejects six kinds of bad image (simulated Docker) | Confirmed on 2026-12-22 |
 | Pipeline on GitHub in this project's first repository, Node 26 | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow/actions/runs/50939739812): build, 36 of 36 tests, package |
 | Real image, checked in that run | 192 MB unpacked, only the expected files, runs as `node`, healthy, `docker stop` exits with 0 |
-| Pipeline on GitHub in this repository | **Not run yet** |
+| Pipeline on GitHub in this repository | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50940621833): build, 36 of 36 tests, package |
+| Compose stack started and checked | **Not run yet** |
 | Image built and run on a developer's PC | **Not done yet** |
