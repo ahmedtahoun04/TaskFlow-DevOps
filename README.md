@@ -5,6 +5,7 @@ monitoring for ESOF401 (Software Deployment and Maintenance).
 
 - [Interface contract](docs/contract.md): API, metrics, logs and settings
 - [Docker image and CI pipeline](docs/deployment.md): how they work and how they were checked
+- [Monitoring](docs/MONITORING.md): dashboard, alerts and how to generate traffic
 - [Contributions](docs/CONTRIBUTIONS.md) and [AI assistance](docs/AI-ASSISTANCE.md)
 
 ## Run locally

@@ -32,3 +32,7 @@ check "Prometheus stores the app's metrics" '"status":"todo"' \
   -G http://localhost:9090/api/v1/query --data-urlencode 'query=taskflow_tasks'
 check "Grafana can query Prometheus" '"status":"OK"' \
   -u "admin:$password" http://localhost:3001/api/datasources/uid/prometheus/health
+check "Grafana has loaded the dashboard" '"uid":"taskflow"' \
+  -u "admin:$password" http://localhost:3001/api/dashboards/uid/taskflow
+check "Prometheus has loaded the alert rules" '"name":"TaskFlowDown"' \
+  http://localhost:9090/api/v1/rules

@@ -1,0 +1,21 @@
+groups:
+  - name: taskflow
+    rules:
+      # "up" is set by Prometheus itself: 0 means the last scrape failed.
+      - alert: TaskFlowDown
+        expr: up{job="taskflow"} == 0
+        for: 1m # ignores a single missed scrape
+        labels:
+          severity: critical
+        annotations:
+          summary: TaskFlow has not answered Prometheus for 1 minute
+
+      - alert: TaskFlowHighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="taskflow", status_code=~"5.."}[2m]))
+            / sum(rate(http_requests_total{job="taskflow"}[2m])) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 5% of TaskFlow requests fail with a server error
