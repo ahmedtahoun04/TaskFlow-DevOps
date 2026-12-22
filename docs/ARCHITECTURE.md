@@ -1,35 +1,6 @@
 # Architecture
 
-```mermaid
-flowchart LR
-  dev["Developer PC"] -- "git push" --> repo["GitHub repository"]
-  repo -- "starts" --> ci
-
-  subgraph ci["GitHub Actions"]
-    direction LR
-    build["Build"] --> test["Test"] --> package["Package"] --> stack["Compose stack"] --> publish["Publish"] --> deploy["Deploy"]
-  end
-
-  publish -- "image sha-commit" --> ghcr[("GitHub Container Registry")]
-  ghcr -- "docker compose pull" --> app
-
-  client["Client or traffic script"] -- "HTTP requests" --> app
-
-  subgraph compose["Docker Compose network"]
-    app["TaskFlow app :3000"]
-    alloy["Alloy"]
-    prometheus[("Prometheus :9090")]
-    loki[("Loki")]
-    grafana["Grafana :3001"]
-    app -- "JSON log lines, read through Docker" --> alloy
-    alloy -- "logs with level label" --> loki
-    app -- "GET /metrics every 15 s" --> prometheus
-    prometheus -- "metrics" --> grafana
-    loki -- "logs" --> grafana
-  end
-
-  grafana -- "dashboard" --> viewer["Browser"]
-```
+![How code, metrics and logs move through the system](images/architecture.png)
 
 Arrows show the direction in which code, metrics and logs move. For metrics,
 Prometheus starts the request: the app never sends them by itself.
