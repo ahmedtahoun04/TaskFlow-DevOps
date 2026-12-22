@@ -1,16 +1,36 @@
 # Contributions
 
-Record only work that has actually been done. Update the PR,
-evidence and reviewer once they exist.
+TaskFlow is developed by two students. Responsibilities are what each student
+has agreed to do. Completed work lists only what has actually been done.
 
-| Student | GitHub | Work | Commits | PR | Test evidence | Written by | Reviewed by |
-|---|---|---|---|---|---|---|---|
-| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Repository foundation and contract | [`5e083f6`](https://github.com/ahmedtahoun04/TaskFlow/commit/5e083f6) | None, first commit | Documents only | Claude Code (AI), directed by Ahmed | Pending |
-| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Backend: API, health, metrics, logging, tests | [`88a765d`](https://github.com/ahmedtahoun04/TaskFlow/commit/88a765d), [`ce3696c`](https://github.com/ahmedtahoun04/TaskFlow/commit/ce3696c), [`afd64ef`](https://github.com/ahmedtahoun04/TaskFlow/commit/afd64ef) | [1](https://github.com/ahmedtahoun04/TaskFlow/pull/1) | 36 automated tests pass | Claude Code (AI), directed by Ahmed | Pending |
-| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | CI pipeline: build and test stages | [`945d27a`](https://github.com/ahmedtahoun04/TaskFlow/commit/945d27a) | Not opened yet | Commands pass on Ubuntu; not run on GitHub yet | Claude Code (AI), directed by Ahmed | Pending |
-| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Dockerfile and image checks in CI | [`972c20c`](https://github.com/ahmedtahoun04/TaskFlow/commit/972c20c), [`a9458d8`](https://github.com/ahmedtahoun04/TaskFlow/commit/a9458d8), [`bc929ee`](https://github.com/ahmedtahoun04/TaskFlow/commit/bc929ee) | Not opened yet | Steps pass on Ubuntu without Docker; image not built yet | Claude Code (AI), directed by Ahmed | Pending |
+## Team and responsibilities
+
+| Student | GitHub | Responsible for |
+|---|---|---|
+| Ahmed Abdelaziz Ahmed Tahoun | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Backend, Dockerfile, CI pipeline, automated tests in CI, image publishing, alert rule, traffic generator |
+| Hulk-jo (add full name) | [hulk-jo](https://github.com/hulk-jo) | Docker Compose, Prometheus, Grafana, Loki, container smoke test, deployment workflow |
+
+Shared: integration, end-to-end testing, troubleshooting, deployment
+verification, documentation and the final report.
+
+## Completed work: Ahmed
+
+| Work | Commits | PR | Test evidence | AI assistance | Reviewed by |
+|---|---|---|---|---|---|
+| Repository foundation and contract | [`03ba296`](https://github.com/ahmedtahoun04/TaskFlow/commit/03ba296) | None, first commit | Documents only | Written with Claude Code, directed by Ahmed | Pending |
+| Backend: API, health, metrics, logging, tests | [`67a0f8e`](https://github.com/ahmedtahoun04/TaskFlow/commit/67a0f8e), [`f5a61db`](https://github.com/ahmedtahoun04/TaskFlow/commit/f5a61db), [`4cff480`](https://github.com/ahmedtahoun04/TaskFlow/commit/4cff480) | [1](https://github.com/ahmedtahoun04/TaskFlow/pull/1) | 36 automated tests pass | Code written with Claude Code, directed by Ahmed | Pending |
+| CI pipeline: build and test stages | [`6668b96`](https://github.com/ahmedtahoun04/TaskFlow/commit/6668b96) | Not opened yet | Commands pass on Ubuntu; not run on GitHub yet | Code written with Claude Code, directed by Ahmed | Pending |
+| Dockerfile and image checks in CI | [`d441f8e`](https://github.com/ahmedtahoun04/TaskFlow/commit/d441f8e), [`0a782f0`](https://github.com/ahmedtahoun04/TaskFlow/commit/0a782f0), [`6eb4ca2`](https://github.com/ahmedtahoun04/TaskFlow/commit/6eb4ca2) | Not opened yet | Steps pass on Ubuntu without Docker; image not built yet | Code written with Claude Code, directed by Ahmed | Pending |
+
+## Completed work: Hulk-jo
+
+None yet. Hulk-jo adds rows here in their own pull requests.
 
 ## AI assistance
+
+AI tools are used as development assistants, with the instructor's permission.
+They are not team members. Each student reviews and must be able to explain the
+work they submit.
 
 | Date | Tool | Used for |
 |---|---|---|
