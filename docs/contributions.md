@@ -1,13 +1,14 @@
 # Contributions
 
-Record only work that has actually been done. Add the PR link once it exists.
+Record only work that has actually been done. Update the PR,
+evidence and reviewer once they exist.
 
-| Work | Responsible | Written by | Reviewed by | PR |
-|---|---|---|---|---|
-| Repository foundation and contract | Ahmed | Claude Code (AI), directed by Ahmed | Pending | |
-| Backend: API, health, metrics, logging, tests | Ahmed | Claude Code (AI), directed by Ahmed | Pending | [1](https://github.com/ahmedtahoun04/TaskFlow/pull/1) |
-| CI pipeline: build and test stages | Ahmed | Claude Code (AI), directed by Ahmed | Pending | |
-| Dockerfile and image checks in CI | Ahmed | Claude Code (AI), directed by Ahmed | Pending | |
+| Student | GitHub | Work | Commits | PR | Test evidence | Written by | Reviewed by |
+|---|---|---|---|---|---|---|---|
+| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Repository foundation and contract | [`5e083f6`](https://github.com/ahmedtahoun04/TaskFlow/commit/5e083f6) | None, first commit | Documents only | Claude Code (AI), directed by Ahmed | Pending |
+| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Backend: API, health, metrics, logging, tests | [`88a765d`](https://github.com/ahmedtahoun04/TaskFlow/commit/88a765d), [`ce3696c`](https://github.com/ahmedtahoun04/TaskFlow/commit/ce3696c), [`afd64ef`](https://github.com/ahmedtahoun04/TaskFlow/commit/afd64ef) | [1](https://github.com/ahmedtahoun04/TaskFlow/pull/1) | 36 automated tests pass | Claude Code (AI), directed by Ahmed | Pending |
+| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | CI pipeline: build and test stages | [`945d27a`](https://github.com/ahmedtahoun04/TaskFlow/commit/945d27a) | Not opened yet | Commands pass on Ubuntu; not run on GitHub yet | Claude Code (AI), directed by Ahmed | Pending |
+| Ahmed | [ahmedtahoun04](https://github.com/ahmedtahoun04) | Dockerfile and image checks in CI | [`972c20c`](https://github.com/ahmedtahoun04/TaskFlow/commit/972c20c), [`a9458d8`](https://github.com/ahmedtahoun04/TaskFlow/commit/a9458d8), [`bc929ee`](https://github.com/ahmedtahoun04/TaskFlow/commit/bc929ee) | Not opened yet | Steps pass on Ubuntu without Docker; image not built yet | Claude Code (AI), directed by Ahmed | Pending |
 
 ## AI assistance
 

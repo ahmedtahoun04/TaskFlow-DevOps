@@ -4,7 +4,7 @@
 
 | Choice in the [Dockerfile](../Dockerfile) | Reason |
 |---|---|
-| `node:26.15.1-alpine` | Official image, about 63 MB compressed instead of 447 MB for the default one. An exact version makes builds repeatable. |
+| `node:26.15.1-alpine` | Official image, about 63 MB compressed instead of 447 MB for the default one. The exact version keeps Node the same in every build, although the publisher can still update the Alpine files underneath. |
 | Separate `dependencies` stage | npm's cache never reaches the final image |
 | `npm ci --omit=dev` | Installs the exact locked versions, without test and lint tools |
 | Dependencies copied before `src` | Docker reuses that layer when only the code changes |
