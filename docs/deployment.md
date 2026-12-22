@@ -18,17 +18,18 @@ the image.
 
 ## Docker Compose
 
-[docker-compose.yml](../docker-compose.yml) runs the app, Prometheus and Grafana.
+[docker-compose.yml](../docker-compose.yml) runs the app, Prometheus, Grafana, Loki and
+Alloy.
 
 | Choice | Reason |
 |---|---|
 | One named network | Services reach each other by name, such as `app:3000` |
 | Ports on `127.0.0.1` only | Nothing is reachable from other computers |
-| Named volumes | Metrics and Grafana settings survive `docker compose down` |
+| Named volumes | Metrics, logs and Grafana settings survive `docker compose down` |
 | Health checks on every service | `--wait` returns only when everything works |
 | Prometheus does not wait for the app | Monitoring must also run when the app is down |
 | Grafana password required from `.env` | No password in Git, and no default password |
-| Grafana data source loaded from a file | No manual setup, so every start is the same |
+| Grafana data sources loaded from files | No manual setup, so every start is the same |
 
 ## CI pipeline
 

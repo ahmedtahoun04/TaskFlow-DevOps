@@ -11,3 +11,4 @@ project with the instructor's permission. It is a tool, not a contributor.
 | 2026-12-22 | Writing the documentation, and running the Git commands |
 | 2026-12-22 | Writing the Docker Compose, Prometheus and Grafana setup and its check script |
 | 2026-12-22 | Writing the Grafana dashboard, alert rules, traffic script and their checks |
+| 2026-12-22 | Writing the Loki and Alloy logging setup and its checks |
