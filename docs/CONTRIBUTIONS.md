@@ -12,11 +12,14 @@ and documentation was written with an AI tool: see
 
 Completed work is listed only once it has been done.
 
-| Work | Test evidence |
+All results are in [Testing](TESTING.md#results).
+
+| Work | Pull request |
 |---|---|
-| Backend: API, health, metrics, logging, tests | 36 automated tests pass on Windows and on GitHub |
-| Dockerfile and image checks | See [Docker image and CI pipeline](deployment.md#verification) |
-| Docker Compose with Prometheus and Grafana | See [Docker image and CI pipeline](deployment.md#verification) |
-| Dashboard, alert rules and traffic script | See [Monitoring](MONITORING.md#checks-in-the-pipeline) |
-| Log collection with Loki and Alloy | See [Monitoring](MONITORING.md#checks-in-the-pipeline) |
-| CI/CD pipeline: build, test, package, Compose stack, publish, deploy | See [Docker image and CI pipeline](deployment.md#verification) |
+| Backend: API, health, metrics, logs, tests; Dockerfile and first pipeline | First commits of this repository |
+| Docker Compose with Prometheus and Grafana | [#1](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/1) |
+| Dashboard, alert rules and traffic script | [#2](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/2) |
+| Log collection with Loki and Alloy | [#3](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/3) |
+| Image publishing and deployment | [#4](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/4), [#6](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/6) |
+| Recovery check and screenshots | [#5](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pull/5) |
+| Documentation | Final documentation pull request |

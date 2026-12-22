@@ -8,7 +8,7 @@ and again after a merge. Each stage runs only if the previous one passed.
 | Build | `npm ci`, then ESLint |
 | Test | All automated tests on Linux |
 | Package | Builds the image, then runs [check-image.sh](../scripts/check-image.sh) |
-| Compose stack | Starts all services, then runs [check-stack.sh](../scripts/check-stack.sh) |
+| Compose stack | Starts all services, sends traffic, checks metrics, logs, alerts and recovery, and takes screenshots |
 | Publish image (`main` only) | Builds and checks the image, then pushes it to GitHub Container Registry as `sha-<commit>` |
 | Deploy published image (`main` only) | Downloads that image on a new machine, starts the stack, checks it, then marks the image `latest` |
 
@@ -27,12 +27,7 @@ proves that the published image can be deployed, but it is not a public website.
 - becomes healthy within 30 seconds
 - stops with exit code 0 on `docker stop`
 
-Run the same check locally (Git Bash or Linux):
-
-```
-docker build -t taskflow .
-bash scripts/check-image.sh taskflow
-```
+All checks can also be run by hand, see [Testing](TESTING.md).
 
 ## Key lines of the workflow
 

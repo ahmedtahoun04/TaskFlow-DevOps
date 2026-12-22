@@ -2,3 +2,5 @@ node_modules/
 .env
 *.log
 coverage/
+# The Word report contains the student ID, so it is submitted separately.
+report/

@@ -21,11 +21,13 @@ Bring the app back with `docker compose start app`.
 
 ## Dashboard
 
+![Dashboard](images/grafana-dashboard.png)
+
 | Panel | Shows |
 |---|---|
 | Application health | Whether Prometheus can reach the app |
-| Requests, request rate by route | How much the API is used |
-| Response time | 50th and 95th percentile: typical and slow requests |
+| Requests in this time range, request rate by route | How much the API is used |
+| 95% of requests take at most, response time | Speed of typical (50th percentile) and slow (95th percentile) requests |
 | Responses by status code, error rate | Rejected requests (4xx) and server failures (5xx) |
 | Tasks by status | Tasks currently stored |
 | CPU use, memory use | Resources used by the app process |
@@ -34,6 +36,18 @@ Bring the app back with `docker compose start app`.
 Health checks and metric scrapes are left out of the API panels, because they
 would hide the real traffic. CPU and memory come from the app's own metrics. The
 app is the only main process in its container, so no extra service is needed.
+
+## Important configuration lines
+
+| Line | Meaning |
+|---|---|
+| `scrape_interval: 15s` in [prometheus.yml](../monitoring/prometheus/prometheus.yml) | Prometheus collects the metrics every 15 seconds |
+| `targets: ["app:3000"]` in the same file | The address of the app; `app` is its service name in Compose |
+| `for: 1m` in [alerts.yml](../monitoring/prometheus/alerts.yml) | The problem must last a minute, so one missed check is no alarm |
+| `rate(...[$__rate_interval])` in the dashboard | Turns a counter that only grows into requests per second |
+| `histogram_quantile(0.95, ...)` in the dashboard | 95% of requests are faster than this value |
+| `stage.labels` in [config.alloy](../monitoring/alloy/config.alloy) | Makes the log level a label, so that logs can be filtered by it |
+| `retention_period: 168h` in [loki.yml](../monitoring/loki/loki.yml) | Deletes logs after 7 days |
 
 ## Logs
 
@@ -63,16 +77,10 @@ In Grafana, open **Explore**, choose **Loki** and enter one of these queries:
 Alerts are shown in Prometheus. They are not sent anywhere, because that would
 need another service.
 
-## Checks in the pipeline
+![Alerts](images/prometheus-alerts.png)
 
-- [alerts.test.yml](../monitoring/prometheus/alerts.test.yml) tests when the alerts fire and when they stay quiet.
-- [check-dashboard.js](../scripts/check-dashboard.js) runs every dashboard query after real traffic and fails if one returns no data.
-- [check-stack.sh](../scripts/check-stack.sh) follows one log line from the app to Loki, then searches for it and filters it by level.
+## Checks
 
-| Check | Result |
-|---|---|
-| Traffic script against the running app | Passed on 2026-12-22 |
-| Alert rule tests on GitHub | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50942649758) |
-| All 13 dashboard queries on GitHub, after 949 requests including 55 server errors | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50942649758) |
-| Logs reach Loki on GitHub and can be searched and filtered by level; all 15 dashboard queries, now including logs, return data | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50944492983) |
-| Dashboard and alerts viewed in a browser | **Not done yet** |
+The pipeline tests the alert rules, runs every dashboard query, follows a log line
+from the app to Loki, and makes an alert really fire. See [Testing](TESTING.md)
+for the commands, the results and more pictures.

@@ -49,9 +49,10 @@ bash scripts/check-stack.sh
 
 ## Update and go back
 
-Every published image has a tag with its commit, such as `sha-592504d`. All tags
+Every published image has a tag with its commit, such as `sha-4aa63df`. All tags
 are listed on the [package page](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pkgs/container/taskflow-devops).
-`latest` is the newest one that was deployed and checked.
+`latest` is the newest one that was deployed and checked. The published images are
+for Intel and AMD processors. On an ARM computer, build the image instead.
 
 To change to another version, newer or older, set its tag in `APP_IMAGE` and
 repeat the two commands above. Only the app is replaced. Metrics and logs are kept.
