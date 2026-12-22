@@ -1,0 +1,54 @@
+# Tests the alert rules with made-up data:
+#   promtool test rules alerts.test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 15s
+
+tests:
+  - name: TaskFlowDown fires after the app has been down for 1 minute
+    interval: 15s
+    input_series:
+      - series: up{job="taskflow", instance="app:3000"}
+        values: "1x4 0x20" # up for 1 minute, then down
+    alert_rule_test:
+      - eval_time: 1m45s
+        alertname: TaskFlowDown
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: TaskFlowDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: taskflow
+              instance: app:3000
+            exp_annotations:
+              summary: TaskFlow has not answered Prometheus for 1 minute
+
+  - name: TaskFlowHighErrorRate fires at 10% errors
+    interval: 15s
+    input_series:
+      - series: http_requests_total{job="taskflow", status_code="200"}
+        values: "0+90x40"
+      - series: http_requests_total{job="taskflow", status_code="500"}
+        values: "0+10x40"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: TaskFlowHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: More than 5% of TaskFlow requests fail with a server error
+
+  - name: TaskFlowHighErrorRate stays quiet at 1% errors
+    interval: 15s
+    input_series:
+      - series: http_requests_total{job="taskflow", status_code="200"}
+        values: "0+99x40"
+      - series: http_requests_total{job="taskflow", status_code="500"}
+        values: "0+1x40"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: TaskFlowHighErrorRate
+        exp_alerts: []
