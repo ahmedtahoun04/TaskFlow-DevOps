@@ -1,0 +1,6 @@
+# Ignore everything, then allow only what the image needs. New files, such as
+# .env, can then never end up in the image by accident.
+*
+!package.json
+!package-lock.json
+!src
