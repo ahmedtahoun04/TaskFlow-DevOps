@@ -9,7 +9,7 @@ be run by hand. The scripts that end in `.sh` need Git Bash on Windows.
 | App | `npm test` | 36 tests: API, validation, health, metrics, logs, settings, clean shutdown |
 | Image | `docker build -t taskflow .` then `bash scripts/check-image.sh taskflow` | Size, contents, user, health, clean stop |
 | Running stack | `bash scripts/check-stack.sh` | The app answers, Prometheus collects its metrics, Grafana reads both data sources, a log line can be found and filtered by level |
-| Alert rules | `docker compose exec prometheus promtool test rules /etc/prometheus/alerts.test.yml` | Alerts fire, and stay quiet, when they should |
+| Alert rules | `docker compose exec prometheus sh -c "promtool test rules /etc/prometheus/alerts.test.yml"` | Alerts fire, and stay quiet, when they should |
 | Dashboard | `node --env-file=.env scripts/check-dashboard.js` | Every dashboard query returns data |
 | Recovery | `bash scripts/check-recovery.sh` | An alert fires while the app is down and clears afterwards; metrics and logs survive new containers |
 
@@ -43,15 +43,15 @@ These pictures were taken on a GitHub machine by the pipeline, not on a PC.
 
 | Check | Result |
 |---|---|
-| Code style and all 36 tests, on Windows and on GitHub (Linux) | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| Image: 192 MB, only the expected files, runs as `node`, healthy, stops with exit code 0 | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| All five services start healthy and work together | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| Alert rule tests | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| All 15 dashboard queries return data after two minutes of traffic | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| A log line is found by searching, and filtered by level | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| `TaskFlowDown` really fires while the app is stopped, then clears | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| Metrics and logs survive new containers | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50948065927) |
-| Image published, then deployed from the registry and checked | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50947521930) |
+| Code style and all 36 tests, on Windows and on GitHub (Linux) | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| Image: 192 MB, only the expected files, runs as `node`, healthy, stops with exit code 0 | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| All five services start healthy and work together | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| Alert rule tests | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| All 15 dashboard queries return data after two minutes of traffic | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| A log line is found by searching, and filtered by level | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| `TaskFlowDown` really fires while the app is stopped, then clears | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| Metrics and logs survive new containers | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
+| Image published, then deployed from the registry and checked | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/51071888620) |
 | Published image can be downloaded without an account | Confirmed on 2026-12-22 |
 | Build stage fails on a style mistake, test stage on broken code | Confirmed on 2026-12-22 |
 | `check-image.sh` rejects six kinds of bad image (simulated Docker) | Confirmed on 2026-12-22 |
