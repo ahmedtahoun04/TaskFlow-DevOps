@@ -74,5 +74,5 @@ need another service.
 | Traffic script against the running app | Passed on 2026-12-22 |
 | Alert rule tests on GitHub | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50942649758) |
 | All 13 dashboard queries on GitHub, after 949 requests including 55 server errors | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50942649758) |
-| Logs reach Loki and can be searched and filtered | **Not run yet** |
+| Logs reach Loki on GitHub and can be searched and filtered by level; all 15 dashboard queries, now including logs, return data | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50944492983) |
 | Dashboard and alerts viewed in a browser | **Not done yet** |
