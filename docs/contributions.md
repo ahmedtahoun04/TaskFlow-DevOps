@@ -6,6 +6,7 @@ Record only work that has actually been done. Add the PR link once it exists.
 |---|---|---|---|---|
 | Repository foundation and contract | Ahmed | Claude Code (AI), directed by Ahmed | Pending | |
 | Backend: API, health, metrics, logging, tests | Ahmed | Claude Code (AI), directed by Ahmed | Pending | |
+| CI pipeline: build and test stages | Ahmed | Claude Code (AI), directed by Ahmed | Pending | |
 
 ## AI assistance
 
@@ -15,3 +16,4 @@ Record only work that has actually been done. Add the PR link once it exists.
 | 2026-12-22 | Claude Code | Repository foundation and contract |
 | 2026-12-22 | Claude Code | Wrote and tested the backend code |
 | 2026-12-22 | Claude Code | Reviewed the backend and fixed the issues found |
+| 2026-12-22 | Claude Code | Planned the DevOps roadmap; wrote the CI build and test stages |

@@ -1,0 +1,50 @@
+name: CI
+
+# Check every pull request before merging, and the branches after merging.
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+# The pipeline only needs to read the code.
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels its outdated run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: 26 # keep in step with the Dockerfile
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      # Installs exactly what package-lock.json lists, or fails.
+      - run: npm ci
+      - run: npm run lint
+
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      # Each job starts on a new machine, so it installs again.
+      - run: npm ci
+      - run: npm test

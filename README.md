@@ -30,3 +30,9 @@ Check the code:
 npm run lint
 npm test
 ```
+
+## Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) runs on every pull request into
+`develop` or `main`: it installs the dependencies, checks the code style, then
+runs the tests on Linux.
