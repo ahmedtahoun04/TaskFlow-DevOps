@@ -72,6 +72,12 @@ jobs:
           echo "::add-mask::$password"
           echo "GRAFANA_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
       - run: docker compose up -d --build --wait --wait-timeout 180
+        env:
+          ENABLE_FAULT_INJECTION: "true"
       - run: bash scripts/check-stack.sh
+      - run: docker compose exec -T prometheus promtool test rules /etc/prometheus/alerts.test.yml
+      # Long enough for several scrapes, so that rates can be calculated.
+      - run: node scripts/generate-traffic.js 50
+      - run: node scripts/check-dashboard.js
       - if: failure()
         run: docker compose ps -a && docker compose logs --tail 50
