@@ -32,7 +32,27 @@ npm run lint
 npm test
 ```
 
-## Run with Docker
+## Run everything with Docker Compose
+
+Requires Docker Desktop, or Docker Engine with Compose.
+
+1. Copy `.env.example` to `.env`, then set `GRAFANA_ADMIN_PASSWORD` and `APP_OWNER`.
+2. Start the stack:
+
+   ```
+   docker compose up -d --build --wait
+   ```
+
+| Service | Address |
+|---|---|
+| TaskFlow | <http://localhost:3000/health> |
+| Prometheus | <http://localhost:9090/targets> |
+| Grafana (user `admin`) | <http://localhost:3001> |
+
+Stop it with `docker compose down`. Metrics and Grafana settings are kept; add
+`-v` to delete them too.
+
+## Run only the app with Docker
 
 ```
 docker build -t taskflow .
@@ -44,5 +64,5 @@ Add settings with `-e`, for example `-e APP_OWNER="Your Name"`.
 ## Continuous integration
 
 [GitHub Actions](.github/workflows/ci.yml) runs on every pull request into
-`main`: it checks the code style, runs the tests on Linux, then
-builds and checks the Docker image.
+`main`: it checks the code style, runs the tests on Linux, builds
+and checks the Docker image, then starts the whole Compose stack and checks it.
