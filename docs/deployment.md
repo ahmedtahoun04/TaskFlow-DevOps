@@ -70,5 +70,5 @@ bash scripts/check-image.sh taskflow
 | Pipeline on GitHub in this project's first repository, Node 26 | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow/actions/runs/50939739812): build, 36 of 36 tests, package |
 | Real image, checked in that run | 192 MB unpacked, only the expected files, runs as `node`, healthy, `docker stop` exits with 0 |
 | Pipeline on GitHub in this repository | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50940621833): build, 36 of 36 tests, package |
-| Compose stack started and checked | **Not run yet** |
-| Image built and run on a developer's PC | **Not done yet** |
+| Compose stack started on GitHub | [Passed on 2026-12-22](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50941167687): all three services healthy, Prometheus scrapes the app, Grafana can query Prometheus |
+| Image and Compose stack run on a developer's PC | **Not done yet** |

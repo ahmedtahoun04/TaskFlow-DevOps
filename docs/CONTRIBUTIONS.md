@@ -16,4 +16,5 @@ Completed work is listed only once it has been done.
 |---|---|
 | Backend: API, health, metrics, logging, tests | 36 automated tests pass on Windows and on GitHub |
 | Dockerfile and image checks | See [Docker image and CI pipeline](deployment.md#verification) |
-| CI pipeline: build, test, package | See [Docker image and CI pipeline](deployment.md#verification) |
+| Docker Compose with Prometheus and Grafana | See [Docker image and CI pipeline](deployment.md#verification) |
+| CI pipeline: build, test, package, Compose stack | See [Docker image and CI pipeline](deployment.md#verification) |
