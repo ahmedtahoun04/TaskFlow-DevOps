@@ -23,13 +23,19 @@ function explore(expr) {
   })}`;
 }
 
+// "expected" is a text that shows the page has loaded its content.
 const pages = [
-  { name: 'grafana-dashboard', url: `${grafana}/d/taskflow?from=now-5m&to=now`, height: 1600 },
-  { name: 'loki-errors', url: explore('{service="app", level="error"}') },
-  { name: 'loki-search', url: explore('{service="app"} |= "does-not-exist"') },
-  { name: 'prometheus-targets', url: `${prometheus}/targets` },
-  { name: 'prometheus-alerts', url: `${prometheus}/alerts` },
-  { name: 'app-health', url: 'http://localhost:3000/health', height: 300 },
+  {
+    name: 'grafana-dashboard',
+    url: `${grafana}/d/taskflow?from=now-5m&to=now`,
+    expected: 'Latest warnings and errors',
+    height: 1600,
+  },
+  { name: 'loki-errors', url: explore('{service="app", level="error"}'), expected: 'Simulated' },
+  { name: 'loki-search', url: explore('{service="app"} |= "does-not-exist"'), expected: '/api/tasks/does-not-exist' },
+  { name: 'prometheus-targets', url: `${prometheus}/targets`, expected: 'app:3000' },
+  { name: 'prometheus-alerts', url: `${prometheus}/alerts`, expected: 'TaskFlowDown' },
+  { name: 'app-health', url: 'http://localhost:3000/health', expected: 'ok', height: 300 },
 ];
 
 await mkdir(folder, { recursive: true });
@@ -41,11 +47,12 @@ try {
   });
   if (!login.ok()) throw new Error(`Grafana login failed: HTTP ${login.status()}`);
 
-  for (const { name, url, height = 900 } of pages) {
+  for (const { name, url, expected, height = 900 } of pages) {
     const page = await context.newPage();
     await page.setViewportSize({ width: 1600, height });
-    await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(3000); // charts are drawn after their data arrives
+    await page.goto(url);
+    await page.getByText(expected).first().waitFor();
+    await page.waitForTimeout(5000); // charts are drawn after their data arrives
     await page.screenshot({ path: `${folder}/${name}.png` });
     const empty = await page.getByText('No data', { exact: true }).count();
     if (empty > 0) throw new Error(`${name}: ${empty} panels show "No data"`);
