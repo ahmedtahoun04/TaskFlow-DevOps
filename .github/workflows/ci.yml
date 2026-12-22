@@ -48,3 +48,13 @@ jobs:
       # Each job starts on a new machine, so it installs again.
       - run: npm ci
       - run: npm test
+
+  package:
+    name: Package
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t taskflow:ci .
+      - run: bash scripts/check-image.sh taskflow:ci
