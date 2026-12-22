@@ -10,10 +10,14 @@ groups:
         annotations:
           summary: TaskFlow has not answered Prometheus for 1 minute
 
+      # Health checks and metric scrapes are left out, as on the dashboard: they
+      # would hide real errors. With 20 requests or fewer, a single error could
+      # already be more than 5%, so the alert waits for more traffic.
       - alert: TaskFlowHighErrorRate
         expr: |
-          sum(rate(http_requests_total{job="taskflow", status_code=~"5.."}[2m]))
-            / sum(rate(http_requests_total{job="taskflow"}[2m])) > 0.05
+          sum(rate(http_requests_total{job="taskflow", route!~"/health|/metrics", status_code=~"5.."}[2m]))
+            / sum(rate(http_requests_total{job="taskflow", route!~"/health|/metrics"}[2m])) > 0.05
+          and sum(increase(http_requests_total{job="taskflow", route!~"/health|/metrics"}[2m])) > 20
         for: 1m
         labels:
           severity: warning

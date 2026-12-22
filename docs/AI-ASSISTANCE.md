@@ -16,3 +16,4 @@ project with the instructor's permission. It is a tool, not a contributor.
 | 2026-12-22 | Writing the recovery check and the screenshot script |
 | 2026-12-22 | Merging pull requests after their checks passed, on the student's instruction |
 | 2026-12-22 | Reorganising the documentation and drafting the Word report |
+| 2026-12-22 | Testing on the student's PC, and finding and fixing a weakness in the error rate alert |

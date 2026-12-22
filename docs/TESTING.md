@@ -56,7 +56,9 @@ These pictures were taken on a GitHub machine by the pipeline, not on a PC.
 | Build stage fails on a style mistake, test stage on broken code | Confirmed on 2026-12-22 |
 | `check-image.sh` rejects six kinds of bad image (simulated Docker) | Confirmed on 2026-12-22 |
 | `check-stack.sh` and `check-dashboard.js` reject missing logs, missing labels and a wrong password (simulated services) | Confirmed on 2026-12-22 |
-| Whole system started on the student's own PC | **Not done yet** |
+| Whole system on the student's own PC (Windows, Docker Desktop): five services healthy, `check-stack.sh` and `check-dashboard.js` pass | Confirmed on 2026-12-22 |
+| `TaskFlowHighErrorRate` on the same PC: stays quiet after one error in an idle app, fires during `generate-traffic.js` | Confirmed on 2026-12-22 |
+| `check-recovery.sh` on the same PC | Not run there, only in the pipeline |
 
 The [first attempt to publish](https://github.com/ahmedtahoun04/TaskFlow-DevOps/actions/runs/50946166841)
 failed, because a package with the same name already existed in the account and

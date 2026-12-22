@@ -28,9 +28,9 @@ tests:
   - name: TaskFlowHighErrorRate fires at 10% errors
     interval: 15s
     input_series:
-      - series: http_requests_total{job="taskflow", status_code="200"}
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="200"}
         values: "0+90x40"
-      - series: http_requests_total{job="taskflow", status_code="500"}
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="500"}
         values: "0+10x40"
     alert_rule_test:
       - eval_time: 5m
@@ -44,11 +44,46 @@ tests:
   - name: TaskFlowHighErrorRate stays quiet at 1% errors
     interval: 15s
     input_series:
-      - series: http_requests_total{job="taskflow", status_code="200"}
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="200"}
         values: "0+99x40"
-      - series: http_requests_total{job="taskflow", status_code="500"}
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="500"}
         values: "0+1x40"
     alert_rule_test:
       - eval_time: 5m
+        alertname: TaskFlowHighErrorRate
+        exp_alerts: []
+
+  - name: TaskFlowHighErrorRate is not hidden by health checks
+    interval: 15s
+    input_series: # 6.7% of the API requests fail, but only 4% of all requests
+      - series: http_requests_total{job="taskflow", route="/health", status_code="200"}
+        values: "0+10x40"
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="200"}
+        values: "0+14x40"
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="500"}
+        values: "0+1x40"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: TaskFlowHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: More than 5% of TaskFlow requests fail with a server error
+
+  - name: TaskFlowHighErrorRate stays quiet after one error in an idle app
+    interval: 15s
+    input_series:
+      - series: http_requests_total{job="taskflow", route="/health", status_code="200"}
+        values: "0+1x40"
+      - series: http_requests_total{job="taskflow", route="/metrics", status_code="200"}
+        values: "0+1x40"
+      - series: http_requests_total{job="taskflow", route="/api/tasks", status_code="500"}
+        values: "0x11 1x28" # one error after 3 minutes
+    alert_rule_test:
+      - eval_time: 4m15s
+        alertname: TaskFlowHighErrorRate
+        exp_alerts: []
+      - eval_time: 4m45s
         alertname: TaskFlowHighErrorRate
         exp_alerts: []
