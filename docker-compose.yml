@@ -1,0 +1,69 @@
+# Starts the application and its monitoring together: docker compose up -d
+# Ports are published on 127.0.0.1 only, so other computers cannot reach them.
+name: taskflow
+
+services:
+  app:
+    build: .
+    image: ${APP_IMAGE:-taskflow:local}
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      APP_OWNER: ${APP_OWNER:-unknown}
+      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-false}
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [taskflow]
+    restart: unless-stopped
+    # The health check is defined in the Dockerfile.
+
+  # Does not wait for the app: monitoring must also work when the app is down.
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [taskflow]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      # Compose stops with this message if the password is missing.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Copy .env.example to .env and set GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks: [taskflow]
+    restart: unless-stopped
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
+# Containers on this network reach each other by service name, such as app:3000.
+networks:
+  taskflow:
+
+# Named volumes keep metrics and Grafana settings when containers are replaced.
+volumes:
+  prometheus-data:
+  grafana-data:
