@@ -29,12 +29,12 @@ const pages = [
     name: 'grafana-dashboard',
     url: `${grafana}/d/taskflow?from=now-5m&to=now`,
     expected: 'Latest warnings and errors',
-    height: 1600,
+    height: 1480,
   },
   { name: 'loki-errors', url: explore('{service="app", level="error"}'), expected: 'Simulated' },
   { name: 'loki-search', url: explore('{service="app"} |= "does-not-exist"'), expected: '/api/tasks/does-not-exist' },
-  { name: 'prometheus-targets', url: `${prometheus}/targets`, expected: 'app:3000' },
-  { name: 'prometheus-alerts', url: `${prometheus}/alerts`, expected: 'TaskFlowDown' },
+  { name: 'prometheus-targets', url: `${prometheus}/targets`, expected: 'app:3000', height: 480 },
+  { name: 'prometheus-alerts', url: `${prometheus}/alerts`, expected: 'TaskFlowDown', height: 340 },
   { name: 'app-health', url: 'http://localhost:3000/health', expected: 'ok', height: 300 },
 ];
 
@@ -42,6 +42,11 @@ await mkdir(folder, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.BROWSER ?? 'chrome' });
 try {
   const context = await browser.newContext({ deviceScaleFactor: 1.5 });
+  // One line per log entry, and no side menu, so that more fits on a picture.
+  await context.addInitScript(() => {
+    localStorage.setItem('grafana.explore.logs.wrapLogMessage', 'false');
+    localStorage.setItem('grafana.navigation.docked', 'false');
+  });
   const login = await context.request.post(`${grafana}/login`, {
     data: { user: 'admin', password: process.env.GRAFANA_ADMIN_PASSWORD },
   });
