@@ -53,6 +53,17 @@ Requires Docker Desktop, or Docker Engine with Compose.
 Stop it with `docker compose down`. Metrics, logs and Grafana settings are kept;
 add `-v` to delete them too.
 
+### Use the published image
+
+The pipeline publishes the app's image to
+[GitHub Container Registry](https://github.com/ahmedtahoun04/TaskFlow-DevOps/pkgs/container/taskflow-devops).
+To run it instead of building one, uncomment `APP_IMAGE` in `.env`, then:
+
+```
+docker compose pull
+docker compose up -d --no-build --wait
+```
+
 ## Run only the app with Docker
 
 ```
@@ -67,3 +78,4 @@ Add settings with `-e`, for example `-e APP_OWNER="Your Name"`.
 [GitHub Actions](.github/workflows/ci.yml) runs on every pull request into
 `main`: it checks the code style, runs the tests on Linux, builds
 and checks the Docker image, then starts the whole Compose stack and checks it.
+After a merge it also publishes the image and deploys it to a temporary machine.

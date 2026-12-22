@@ -1,6 +1,7 @@
 name: CI
 
 # Check every pull request before merging, and main after merging.
+# Only main also publishes the image and deploys it.
 on:
   pull_request:
     branches: [main]
@@ -18,6 +19,7 @@ concurrency:
 
 env:
   NODE_VERSION: 26 # keep in step with the Dockerfile
+  IMAGE: ghcr.io/ahmedtahoun04/taskflow-devops
 
 jobs:
   build:
@@ -91,5 +93,64 @@ jobs:
           name: screenshots
           path: screenshots/
       - run: bash scripts/check-recovery.sh
+      - if: failure()
+        run: docker compose ps -a && docker compose logs --tail 50
+
+  publish:
+    name: Publish image
+    needs: stack
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      # GITHUB_TOKEN is created for this run and expires with it, so no
+      # password has to be stored.
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # The tag names the exact commit, so a version can always be found again.
+      - run: echo "TAG=$IMAGE:sha-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      - run: >-
+          docker build -t "$TAG"
+          --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY"
+          --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+      - run: bash scripts/check-image.sh "$TAG"
+      - run: docker push "$TAG"
+
+  # Deploys the published image to this temporary GitHub machine, to prove that
+  # it can be deployed. The machine is deleted afterwards: nothing stays online.
+  deploy:
+    name: Deploy published image
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write # to move the "latest" tag
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          password=$(openssl rand -hex 16)
+          echo "::add-mask::$password"
+          echo "GRAFANA_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "APP_IMAGE=$IMAGE:sha-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      - run: docker compose pull --quiet
+      # --no-build: use the published image, never a new one built here.
+      - run: docker compose up -d --no-build --wait --wait-timeout 180
+      - run: docker compose images app
+      - run: bash scripts/check-stack.sh
+      # "latest" only ever points to an image that was deployed and checked.
+      - run: docker buildx imagetools create --tag "$IMAGE:latest" "$APP_IMAGE"
       - if: failure()
         run: docker compose ps -a && docker compose logs --tail 50

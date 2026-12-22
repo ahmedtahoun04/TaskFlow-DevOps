@@ -19,4 +19,4 @@ Completed work is listed only once it has been done.
 | Docker Compose with Prometheus and Grafana | See [Docker image and CI pipeline](deployment.md#verification) |
 | Dashboard, alert rules and traffic script | See [Monitoring](MONITORING.md#checks-in-the-pipeline) |
 | Log collection with Loki and Alloy | See [Monitoring](MONITORING.md#checks-in-the-pipeline) |
-| CI pipeline: build, test, package, Compose stack | See [Docker image and CI pipeline](deployment.md#verification) |
+| CI/CD pipeline: build, test, package, Compose stack, publish, deploy | See [Docker image and CI pipeline](deployment.md#verification) |
