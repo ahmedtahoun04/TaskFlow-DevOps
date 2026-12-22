@@ -17,6 +17,7 @@ The services are `app`, `prometheus`, `grafana`, `loki` and `alloy`.
 | Grafana rejects the password | It keeps the password from its first start | Delete only its settings: `docker compose down`, `docker volume rm taskflow_grafana-data`, then start again. The dashboard is loaded from a file, so nothing else is lost. |
 | Dashboard shows "No data" | No recent requests | Run `node scripts/generate-traffic.js 120` and wait 30 seconds |
 | No server errors in the traffic | Simulated errors are off | Set `ENABLE_FAULT_INJECTION=true` in `.env`, then `docker compose up -d` |
+| The error rate alert does not fire during the traffic script | Normal requests from the last two minutes keep the error rate below 5% | Run it for longer: `node scripts/generate-traffic.js 240` |
 | Prometheus shows the app as DOWN | The app stopped or is not healthy | `docker compose logs app` |
 | No logs in Grafana | Alloy cannot read from Docker | `docker compose logs alloy`. Alloy needs up to 10 seconds to notice a new container. |
 | `/health` and `/metrics` are missing in the logs | Successful calls are logged as `debug` | Expected. Set `LOG_LEVEL=debug` to see them. |
