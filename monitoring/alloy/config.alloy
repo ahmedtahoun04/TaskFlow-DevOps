@@ -1,0 +1,40 @@
+// Alloy reads the app's log lines from Docker and sends them to Loki:
+// find the container -> read its logs -> add the level label -> send to Loki
+
+// Docker Compose puts these labels on every container it starts.
+discovery.docker "app" {
+  host             = "unix:///var/run/docker.sock"
+  refresh_interval = "10s"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=taskflow", "com.docker.compose.service=app"]
+  }
+}
+
+loki.source.docker "app" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.docker.app.targets
+  labels     = {"service" = "app"}
+  forward_to = [loki.process.app.receiver]
+}
+
+// Only the level becomes a label, because it has few different values. Fields
+// such as requestId stay in the log line, where Loki can still search for them.
+loki.process "app" {
+  stage.json {
+    expressions = {"level" = ""}
+  }
+
+  stage.labels {
+    values = {"level" = ""}
+  }
+
+  forward_to = [loki.write.loki.receiver]
+}
+
+loki.write "loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

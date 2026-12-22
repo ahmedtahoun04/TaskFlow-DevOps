@@ -1,0 +1,35 @@
+# One Loki process that keeps everything in the loki-data volume.
+auth_enabled: false # only reachable inside the Compose network
+
+server:
+  http_listen_port: 3100
+
+common:
+  path_prefix: /loki
+  replication_factor: 1 # one copy, because there is only one Loki
+  ring:
+    kvstore:
+      store: inmemory
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+
+# How the log index is stored. These are Loki's current recommended formats.
+schema_config:
+  configs:
+    - from: 2024-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+# Delete logs after 7 days, the same as the metrics in Prometheus.
+limits_config:
+  retention_period: 168h
+
+compactor:
+  retention_enabled: true
+  delete_request_store: filesystem

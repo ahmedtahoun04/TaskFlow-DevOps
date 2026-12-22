@@ -53,6 +53,8 @@ services:
     depends_on:
       prometheus:
         condition: service_healthy
+      loki:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/api/health"]
       interval: 10s
@@ -60,11 +62,50 @@ services:
       retries: 5
       start_period: 30s
 
+  # Stores the logs. It has no login, so it is not published on a port:
+  # Grafana reads the logs through the Compose network.
+  loki:
+    image: grafana/loki:3.7.11
+    command: -config.file=/etc/loki/loki.yml
+    volumes:
+      - ./monitoring/loki:/etc/loki:ro
+      - loki-data:/loki
+    networks: [taskflow]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/usr/bin/loki", "-health"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+      start_period: 30s
+
+  # Reads the app's log lines and sends them to Loki.
+  alloy:
+    image: grafana/alloy:v1.23.0
+    volumes:
+      - ./monitoring/alloy:/etc/alloy:ro
+      # Lets Alloy ask Docker for container logs. This gives it full control of
+      # Docker, even with ":ro", so only a trusted image may have it.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [taskflow]
+    restart: unless-stopped
+    depends_on:
+      loki:
+        condition: service_healthy
+    healthcheck:
+      # The image has no curl or wget, so bash sends the request itself.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/12345 && printf 'GET /-/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
 # Containers on this network reach each other by service name, such as app:3000.
 networks:
   taskflow:
 
-# Named volumes keep metrics and Grafana settings when containers are replaced.
+# Named volumes keep metrics, logs and Grafana settings when containers are replaced.
 volumes:
   prometheus-data:
   grafana-data:
+  loki-data:
