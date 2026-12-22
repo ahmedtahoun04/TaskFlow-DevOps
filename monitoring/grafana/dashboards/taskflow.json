@@ -104,7 +104,7 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "locale",
           "decimals": 0,
           "thresholds": {
             "mode": "absolute",
@@ -212,7 +212,7 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Slowest 5% of requests take at least",
+      "title": "95% of requests take at most",
       "description": "95th percentile response time.",
       "datasource": {
         "type": "prometheus",
@@ -414,7 +414,7 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": "^2"
+              "options": "/^2/"
             },
             "properties": [
               {
@@ -429,7 +429,7 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": "^4"
+              "options": "/^4/"
             },
             "properties": [
               {
@@ -444,7 +444,7 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": "^5"
+              "options": "/^5/"
             },
             "properties": [
               {
@@ -511,7 +511,7 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": "5xx"
+              "options": "/5xx/"
             },
             "properties": [
               {
@@ -526,7 +526,7 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": "4xx"
+              "options": "/4xx/"
             },
             "properties": [
               {
@@ -832,7 +832,7 @@
       "id": 13,
       "type": "logs",
       "title": "Latest warnings and errors",
-      "description": "Open a line to see all its fields. Use Explore to search all logs.",
+      "description": "Status, request, error and owner of each failed request. Use Explore to see all fields and search all logs.",
       "datasource": {
         "type": "loki",
         "uid": "loki"
@@ -845,7 +845,7 @@
       },
       "options": {
         "showTime": true,
-        "wrapLogMessage": true,
+        "wrapLogMessage": false,
         "enableLogDetails": true,
         "sortOrder": "Descending",
         "dedupStrategy": "none"
@@ -857,7 +857,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "{service=\"app\", level=~\"warn|error\"}",
+          "expr": "{service=\"app\", level=~\"warn|error\"} | json | line_format \"{{.statusCode}} {{.method}} {{.path}} {{.err_message}} ({{.owner}})\"",
           "queryType": "range"
         }
       ]
